@@ -1,0 +1,4 @@
+# lokal (Klasse-5-Fork): Lehrerhandbuch-Druckfassungen werden nur lokal gebaut
+# (python3 build.py --handbuch). Bilder und seiten.json bleiben versioniert.
+*.pdf
+*.docx

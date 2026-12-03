@@ -1,0 +1,3 @@
+# lokal (Klasse-5-Fork): Sammel-ZIPs entstehen bei jedem build.py --index/--all neu.
+*
+!.gitignore
