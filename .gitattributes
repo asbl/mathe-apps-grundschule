@@ -1,0 +1,18 @@
+# Zeilenenden vereinheitlichen: Quellen immer LF, auch wenn unter Windows geklont wird.
+* text=auto eol=lf
+
+# dist/ ist gebaute Auslieferung, kein Quelltext: keine Zeilen-Diffs, kein Versuch eines
+# Text-Merges (nach einem Rebase wird neu gebaut), und im Sprachstatistik-Rauschen unsichtbar.
+dist/** -diff -merge linguist-generated
+
+# Binärformate ausdrücklich (sonst rät Git nur und die Diffs werden riesig).
+*.zip binary
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+
+# Für PRs nicht nötig.
+tests/screenshots/** export-ignore
+docs/superpowers/** export-ignore

@@ -1,0 +1,12 @@
+# Erste Zeile: <bereich>: was geändert wurde (Imperativ, keine Punkt am Ende)
+#
+# Sorte als Präfix der Betreffzeile – davon hängt ab, was in einen Upstream-PR darf:
+#   upstream:  PR-fähig: keine eigene Adresse, keine Materialbezüge, keine Namen
+#   lokal:     bleibt im Fork: Manifeste, Set-Listen, Adressen, Förder-Details
+#
+# Vor dem Commit prüfen:
+#   python3 tests/check_dist.py
+#   node tests/core.test.js
+#   ./test.sh <app>            # baut, Aufgabenlogik, E2E
+#
+# dist/ nur mitcommitten, wenn sich die Auslieferung wirklich ändern soll (siehe Plan 3b).
