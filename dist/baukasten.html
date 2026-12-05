@@ -84,6 +84,13 @@ select,.num input{ min-height:48px; padding:.3rem .6rem; border:2px solid var(--
 .set-row select,.grp > select{ width:100%; min-width:0; text-overflow:ellipsis; }
 .set-row span{ min-width:0; }
 .offline a,.linkout input{ overflow-wrap:anywhere; }
+
+/* Klassenfilter neben der Suche: Mehrfachauswahl, leere Auswahl = alle Klassen. */
+.klassenfilter { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.klassenfilter button { min-height: 44px; padding: 6px 12px; border-radius: 7px; border: 1px solid #c9d2e0;
+  background: #fff; color: #33415c; font: inherit; font-size: .85rem; cursor: pointer; }
+.klassenfilter button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.app-material { margin: 2px 0 10px; color: #5b6779; font-size: .9rem; }
 </style>
 </head>
 <body>
@@ -106,11 +113,20 @@ select,.num input{ min-height:48px; padding:.3rem .6rem; border:2px solid var(--
     <label class="search"><span class="sr-only">App suchen</span>
       <input type="search" id="q" placeholder="Suchen, z. B. Uhr, B6 oder K3-12" autocomplete="off">
     </label>
+    <div class="klassenfilter" role="group" aria-label="Nach Klasse filtern">
+      <span class="sr-only">Klasse:</span>
+      <button type="button" data-klasse="1" aria-pressed="false">Klasse 1</button>
+      <button type="button" data-klasse="2" aria-pressed="false">Klasse 2</button>
+      <button type="button" data-klasse="3" aria-pressed="false">Klasse 3</button>
+      <button type="button" data-klasse="4" aria-pressed="false">Klasse 4</button>
+      <button type="button" data-klasse="5" aria-pressed="false">Klasse 5</button>
+    </div>
     <ul class="apps" id="apps" aria-label="Apps"></ul>
   </section>
 
   <form class="step" id="form" hidden aria-labelledby="h-set" onsubmit="return false">
     <h2 id="h-set"><span class="nr">2</span> <span id="app-title"></span> <button type="button" class="link-btn" id="change">andere App</button></h2>
+    <p class="app-material" id="app-material" hidden></p>
 
     <fieldset class="grp"><legend>Übungen</legend><div class="opts" id="modes"></div></fieldset>
 
@@ -462,7 +478,8 @@ var BK_DATA = {
      "max": 1500
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a11",
@@ -734,7 +751,8 @@ var BK_DATA = {
      "label": "Sprechverse beim Vorschreiben"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a12",
@@ -744,7 +762,8 @@ var BK_DATA = {
    "subtitle": "Runden am Zahlenstrahl, Rundungsbereiche, Überschlag und Größenvorstellung bis zur Million",
    "klassen": [
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K4-9 „Runden“",
@@ -951,7 +970,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a1",
@@ -1346,7 +1366,8 @@ var BK_DATA = {
      ]
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a2",
@@ -1592,7 +1613,8 @@ var BK_DATA = {
      "max": 2000
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a3",
@@ -1863,7 +1885,8 @@ var BK_DATA = {
      ]
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a4",
@@ -2100,7 +2123,8 @@ var BK_DATA = {
      "label": "Plättchenfeld von Anfang an zeigen (sonst erst als Hilfe)"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a5",
@@ -2112,7 +2136,8 @@ var BK_DATA = {
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K1-14 „Zahlenreihe bis 10“",
@@ -2481,7 +2506,8 @@ var BK_DATA = {
      "label": "Figur (Eule oder Fuchs) springt bei den Hilfen über den Strahl"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a6",
@@ -2612,7 +2638,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a7",
@@ -2894,7 +2921,8 @@ var BK_DATA = {
      "label": "Tafel von 0 bis 99 (sonst 1 bis 100)"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a8",
@@ -2906,7 +2934,8 @@ var BK_DATA = {
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K1-15 „Zehner und Einer“",
@@ -3229,7 +3258,8 @@ var BK_DATA = {
      ]
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "a9",
@@ -3440,7 +3470,8 @@ var BK_DATA = {
      "label": "Relationszeichen als Krokodilmaul zeigen (mit Zähnen)"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b1",
@@ -3673,7 +3704,8 @@ var BK_DATA = {
      ]
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b2",
@@ -3866,7 +3898,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b3",
@@ -3877,7 +3910,8 @@ var BK_DATA = {
    "klassen": [
     2,
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K2-7 „Rechenstrich“",
@@ -4106,7 +4140,8 @@ var BK_DATA = {
      "label": "Stellenwertmaterial neben dem Rechenstrich zeigen (Schrittweise)"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b4",
@@ -4118,7 +4153,8 @@ var BK_DATA = {
     1,
     2,
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K1-26 „Umkehraufgaben und Unterschied“",
@@ -4374,7 +4410,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b5",
@@ -4384,7 +4421,8 @@ var BK_DATA = {
    "subtitle": "Stellengerecht untereinander, Überträge verstehen, Überschlag als Kontrolle",
    "klassen": [
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K3-7 „Schriftlich addieren“",
@@ -4642,7 +4680,8 @@ var BK_DATA = {
      ]
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b6",
@@ -4652,7 +4691,8 @@ var BK_DATA = {
    "subtitle": "Untereinander minus rechnen – mit dem Verfahren der Klasse",
    "klassen": [
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K3-8 „Schriftlich subtrahieren – Abziehen“",
@@ -4878,7 +4918,8 @@ var BK_DATA = {
    },
    "requiredSettings": [
     "verfahren"
-   ]
+   ],
+   "competences": []
   },
   {
    "id": "b7",
@@ -4889,7 +4930,8 @@ var BK_DATA = {
    "klassen": [
     2,
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K2-13 „Addieren mit Überschreiten“",
@@ -5083,7 +5125,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "b8",
@@ -5315,7 +5358,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c1",
@@ -5517,7 +5561,8 @@ var BK_DATA = {
      "label": "Malzeichen (Malpunkt) ist eingeführt – sonst steht überall „mal“"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c2",
@@ -5819,7 +5864,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c3",
@@ -6144,7 +6190,8 @@ var BK_DATA = {
      "label": "Einmaleins-Rennen freischalten (Zeitspiel zu zweit)"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c4",
@@ -6155,7 +6202,8 @@ var BK_DATA = {
    "klassen": [
     2,
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K2-24 „Malaufgaben verstehen“",
@@ -6330,7 +6378,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c5",
@@ -6340,7 +6389,8 @@ var BK_DATA = {
    "subtitle": "Halbschriftlich multiplizieren und dividieren: zerlegen, Teilaufgaben rechnen, zusammensetzen",
    "klassen": [
     3,
-    4
+    4,
+    5
    ],
    "hefte": [
     "K3-16 „Halbschriftlich multiplizieren“",
@@ -6543,7 +6593,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c6",
@@ -6552,7 +6603,8 @@ var BK_DATA = {
    "title": "Schriftliche Multiplikation",
    "subtitle": "Vom Malkreuz zum Normalverfahren: einstellig, mit Zehnerzahlen und mehrstellig",
    "klassen": [
-    4
+    4,
+    5
    ],
    "hefte": [
     "K4-15 „Schriftlich multiplizieren, einstellig“",
@@ -6764,7 +6816,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "c7",
@@ -6773,7 +6826,8 @@ var BK_DATA = {
    "title": "Schriftliche Division",
    "subtitle": "Verteilen und umtauschen: das Normalverfahren mit Rest, Nullen im Ergebnis und Probe",
    "klassen": [
-    4
+    4,
+    5
    ],
    "hefte": [
     "K4-18 „Schriftlich dividieren“",
@@ -7002,7 +7056,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "d1",
@@ -7225,7 +7280,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "d2",
@@ -7402,7 +7458,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "d3",
@@ -7665,7 +7722,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "d4",
@@ -7858,7 +7916,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "d5",
@@ -8070,7 +8129,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "d6",
@@ -8312,7 +8372,8 @@ var BK_DATA = {
      "label": "Forscher-Labor für alle Kinder freischalten (sonst nur Fuchs-Profil)"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e1",
@@ -8622,7 +8683,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e2",
@@ -8947,7 +9009,8 @@ var BK_DATA = {
      ]
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e3",
@@ -9123,7 +9186,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e4",
@@ -9376,7 +9440,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e5",
@@ -9538,7 +9603,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e6",
@@ -9549,7 +9615,8 @@ var BK_DATA = {
    "klassen": [
     1,
     2,
-    3
+    3,
+    5
    ],
    "hefte": [
     "K1-44 „Sachrechnen und Daten“",
@@ -9841,7 +9908,8 @@ var BK_DATA = {
      "label": "Taschenrechner in Stufe 6 (bis 1 000 000) zuschalten"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "e7",
@@ -10019,7 +10087,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f1",
@@ -10258,7 +10327,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f2",
@@ -10459,7 +10529,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f3",
@@ -10631,7 +10702,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f4",
@@ -10867,7 +10939,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f5",
@@ -11098,7 +11171,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f6",
@@ -11312,7 +11386,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f7",
@@ -11553,7 +11628,8 @@ var BK_DATA = {
      "label": "Längen der Strecken anzeigen"
     }
    },
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f8",
@@ -11772,7 +11848,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "f9",
@@ -11937,7 +12014,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "g1",
@@ -12156,7 +12234,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "g2",
@@ -12359,7 +12438,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   },
   {
    "id": "g3",
@@ -12515,7 +12595,8 @@ var BK_DATA = {
    ],
    "settings": {},
    "settingsInfo": {},
-   "requiredSettings": []
+   "requiredSettings": [],
+   "competences": []
   }
  ],
  "web": "https://asbl.github.io/mathe_lernapps/"
@@ -12660,12 +12741,15 @@ var BK_DATA = {
   const offline = location.protocol === 'file:';
   const cache = {};
   let app = null, titleTouched = false;
+  const klassenFilter = new Set();
 
   /* ---------- 1. App wählen ---------- */
   const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
   function listApps() {
     const q = norm($('q').value), ul = $('apps');
-    const hits = D.apps.filter(a => !q || norm([a.code, a.title, a.subtitle, (a.hefte || []).join(' '), a.modes.map(m => m.title).join(' ')].join(' ')).includes(q));
+    const hits = D.apps.filter(a => (!klassenFilter.size || a.klassen.some(k => klassenFilter.has(k)))
+      && (!q || norm([a.code, a.title, a.subtitle, (a.hefte || []).join(' '), a.modes.map(m => m.title).join(' '),
+        (a.competences || []).map(c => c.material ? [c.material.einheit, c.material.blatt].join(' ') : '').join(' ')].join(' ')).includes(q)));
     ul.replaceChildren(...hits.map(a => h('li', {}, h('button', { type: 'button', 'data-app': a.id, onclick: () => pick(a) },
       h('b', { text: a.code + ' ' + a.title }), h('small', { text: 'Klasse ' + a.klassen.join(', ') + ' · ' + a.modes.length + ' Übungen' })))));
     if (!hits.length) ul.append(h('li', { class: 'none', text: 'Keine App gefunden.' }));
@@ -12674,6 +12758,9 @@ var BK_DATA = {
   function pick(a) {
     app = a; titleTouched = false;
     $('app-title').textContent = a.code + ' ' + a.title;
+    const mat = (a.competences || []).map(c => c.material).find(Boolean), matEl = $('app-material');
+    matEl.hidden = !mat;
+    matEl.textContent = mat ? 'Material: ' + [mat.einheit, mat.blatt].filter(Boolean).join(' · ') : '';
     $('modes').replaceChildren(...a.modes.map(m => h('label', { class: 'chk' }, h('input', { type: 'checkbox', name: 'modus', value: m.id, onchange: update }),
       ' ' + m.title, m.profiles.length === 1 && m.profiles[0] === 'Fuchs' ? h('small', { text: ' (Forscher)' }) : null)));
     const box = $('appset'), info = a.settingsInfo || {};
@@ -12787,6 +12874,12 @@ var BK_DATA = {
 
   /* ---------- Start ---------- */
   $('q').addEventListener('input', listApps);
+  for (const b of document.querySelectorAll('[data-klasse]')) b.addEventListener('click', () => {
+    const k = Number(b.dataset.klasse);
+    klassenFilter.has(k) ? klassenFilter.delete(k) : klassenFilter.add(k);
+    b.setAttribute('aria-pressed', String(klassenFilter.has(k)));
+    listApps();
+  });
   $('change').addEventListener('click', () => { $('form').hidden = true; $('apps').closest('.step').hidden = false; $('q').focus(); });
   $('titel').addEventListener('input', () => { titleTouched = $('titel').value.trim() !== ''; });
   for (const id of ['stufe', 'stufeFest', 'profil', 'runde', 'nichtleser', 'abschluss']) $(id).addEventListener('change', update);
