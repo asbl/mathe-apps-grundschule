@@ -114,6 +114,8 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
 [result.again]  Noch eine Runde
 [result.other]  Andere Übung
+[result.next]  Nächste Übung
+[result.next · vorgelesen]  Nächste Übung.
 [result.back]  Zurück zu meinen Übungen
 [result.back · vorgelesen]  Zurück zu meinen Übungen. Dort siehst du gleich, was du schon geschafft hast.
 [result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
