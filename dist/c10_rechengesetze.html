@@ -379,6 +379,21 @@ body.embed .top-title{ font-size:1rem; }
   .round[data-side="right"] .numpad{ margin-left:auto; }
   .tool-box{ flex-direction:column; }
 }
+/* Handy hochkant: nur das Nötigste – Aufgabe, Material, Eingabe. Das Maskottchen weicht dem Material (die
+   Sprechblase mit Hilfe und Rückmeldung bleibt), der Ziffernblock wird flacher, zu hohes Material scrollt im
+   Arbeitsbereich statt unten abgeschnitten zu werden. */
+@media (max-width: 600px) and (max-aspect-ratio: 1/1){
+  .round,.round[data-side="left"]{ gap:.35rem; }
+  .round .work{ padding:.5rem .65rem .4rem; gap:.35rem; overflow-y:auto; }
+  .round .prompt{ font-size:1.05rem; line-height:1.3; }
+  .round .coach{ min-height:0; }
+  .round .coach .mascot{ display:none; }
+  .round .coach .bubble{ margin:0; border-radius:.8rem; }
+  .round .stage{ flex:0 0 auto; min-height:9rem; overflow:visible; }
+  .round .np-key{ height:2.9rem; }
+  .round .np-display{ height:2.6rem; font-size:1.7rem; }
+  .round .progress{ min-height:.9rem; }
+}
 @media (max-height: 560px){
   .np-key{ height:2.6rem; min-height:48px; }
   .np-display{ height:2.8rem; font-size:1.9rem; }
@@ -452,6 +467,13 @@ body.embed .top-title{ font-size:1rem; }
 .rg-pairline:empty{ display:none; }
 .rg-note{ flex:1 1 100%; text-align:center; margin:0; font-weight:700; color:var(--hint, #b35c00); }
 .rg-note:empty{ display:none; }
+
+/* Handy hochkant: Feld über die ganze Breite, darunter die Rechnungen */
+@media (max-width: 600px){
+  .rg-mat.rg-side-by-side{ flex-wrap:wrap; gap:.6rem; }
+  .rg-field{ flex:1 1 100%; width:100%; max-height:26vh; }
+  .rg-col{ flex:1 1 100%; }
+}
 </style>
 </head>
 <body data-lp="S">
@@ -895,7 +917,7 @@ var LA_DATA = {
   "rg.known": "bekannt",
   "rg.plus": "kommt dazu",
   "rg.minus": "fällt weg",
-  "na.p": "Es ist {a} · {b} = {p}. Wie viel ist {a2} · {b2}? Nutze das Feld.",
+  "na.p": "Es ist {a} · {b} = {p}. Wie viel ist {a2} · {b2}? Schau auf das Feld.",
   "na.h1": "Im Feld {was} {k} {streifen} mit je {len} Punkten.",
   "na.h1.add": "kommt",
   "na.h1.sub": "fällt",
@@ -903,7 +925,6 @@ var LA_DATA = {
   "na.h1.reihen": "Reihen",
   "na.h1.spalte": "Spalte",
   "na.h1.spalten": "Spalten",
-  "na.h2": "{p} {op} {k} · {len} = {p} {op} {d} = {q}.",
   "na.ok": "Richtig. {a2} · {b2} = {p} {op} {d} = {q}.",
   "pa.p": "Ergänze die Partnerzahl: {a} · ? = {z}",
   "pa.h1": "Welche Zahl mal {a} ergibt {z}? Denke an {z} : {a}.",
@@ -929,7 +950,22 @@ var LA_DATA = {
   "res.partner.3": "Stark! Du kennst die Partnerzahlen.",
   "res.geschickt.3": "Stark! Du rechnest geschickt mit Partnerzahlen.",
   "res.gesetz.3": "Stark! Du erkennst die Rechengesetze.",
-  "res.zusammenfassen.3": "Stark! Du fasst geschickt zusammen."
+  "res.zusammenfassen.3": "Stark! Du fasst geschickt zusammen.",
+  "c10.verb.dazu": "kommt dazu",
+  "c10.verb.dazu.n": "kommen dazu",
+  "c10.verb.weg": "fällt weg",
+  "c10.verb.weg.n": "fallen weg",
+  "c10.tip.NUR_EINS": "Es {verb}: {k} {streifen} mit je {len} Punkten – nicht nur {k} Punkt.",
+  "c10.tip.FALSCHER_STREIFEN": "Zähle den Streifen: Er hat {len} Punkte.",
+  "c10.tip.NACHBAR": "Rechne: bekannte Aufgabe, dazu oder weg den Streifen mit {len} Punkten.",
+  "c10.tip.PLUS_STATT_MAL": "Gesucht ist eine Zahl mal {a} – nicht plus.",
+  "c10.tip.PARTNER": "Welche Zahl mal {a} gibt {z}? Denke an {z} geteilt durch {a}.",
+  "c10.tip.FAKTOR_VERGESSEN": "Du hast nur die Partnerzahlen gerechnet. Jetzt noch mal {r}.",
+  "c10.tip.GESCHICKT": "Erst die Partnerzahlen: das gibt {z}. Dann mal {r}.",
+  "c10.tip.SUMME_GENOMMEN": "Erst die Klammer: das ist {s}. Dann mal {a}.",
+  "c10.tip.ZUSAMMEN": "Fasse zusammen: {a} · (…) – die Klammer ergibt {s}.",
+  "na.h2.add": "Es kommen {d} Punkte dazu ({k} · {len}): {p} + {d} = {q}.",
+  "na.h2.sub": "Es fallen {d} Punkte weg ({k} · {len}): {p} − {d} = {q}."
  },
  "assets": {
   "mascots": {
@@ -2054,6 +2090,7 @@ var LA_DATA = {
       active = s;
       for (const x of slots) x.classList.toggle('is-active', x === s);
       np.text = s.textContent; np.stale = !!s.textContent; np.render();
+      try { s.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ältere Browser */ }      // Handy: die aktive Lücke bleibt im Bild
     };
     for (let r = 0; r < rowsN; r++) {
       const row = h('div', { class: 'slot-row' }), tpl = (templates && templates[r]) || ['_', '+', '_', '=', '_'];
@@ -2137,6 +2174,8 @@ var LA_DATA = {
       lock: flag('lock'),
       seed: q.get('seed') || null,
       werkzeug: flag('werkzeug'),
+      leise: flag('leise'),                                           // keine automatische Sprachausgabe (Klassenzimmer, Handys); der Lautsprecherknopf bleibt
+      beispiel: flag('beispiel'),                                     // vor der ersten Aufgabe einer Übungsform ein vorgerechnetes Beispiel zeigen (auch bei Apps ohne eigenes)
       nichtleser: flag('nichtleser'),                                 // Q2: Nichtleser-Modus für diese Sitzung (z. B. Einbettung in Heften der Klasse 1)
       klasse: int('klasse', 1, 4)
     };
@@ -3343,7 +3382,7 @@ var LA_DATA = {
     get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
     get klasse() { return shell.session ? shell.session.klasse : shell.params.klasse; },
     /** Aufgaben und Hilfen automatisch vorlesen: Nichtleser immer, F-Profil nach Einstellung. */
-    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
+    autoSpeak() { if (shell.params.leise && !shell.noread) return false; return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
     /** Stufe mit „vorlesen: true“ im Manifest (Stufen für Nichtleser, z. B. W-A4): Aufträge und Hilfen immer vorlesen */
     levelSpeaks() { const r = shell.round, l = r && (LA.data.manifest.levels || []).find(x => x.id === r.level); return !!(l && l.vorlesen); },
     makeSession(p) {
@@ -3665,7 +3704,7 @@ var LA_DATA = {
       shell.currentText = () => shell.promptEl.textContent;
 
       const key = modeId + ':' + level;
-      if (shell.lp === 'F' && mode.example && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
+      if ((shell.lp === 'F' || shell.params.beispiel) && shell.exampleFn(mode) && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
       else shell.nextTask();
     },
 
@@ -3684,8 +3723,16 @@ var LA_DATA = {
     },
 
     /** F-Profil: gelöstes Beispiel vor der ersten Aufgabe (wird nicht gewertet). */
+    /** Beispielaufgabe einer Übungsform: eigene `example`-Funktion der App, sonst (nur mit beispiel=1) eine
+        feste, leichte Aufgabe aus dem Generator – ihre Hilfe 2 zeigt den Lösungsweg. */
+    exampleFn(mode) {
+      if (mode.example) return mode.example;
+      if (!shell.params.beispiel || !mode.generate || !mode.render) return null;
+      return (level, lp) => mode.generate(level, lp, LA.rng.mulberry32(20261209));
+    },
+
     showExample() {
-      const r = shell.round, task = shell.mode.example(r.level, r.lp, r.rng);
+      const r = shell.round, task = shell.exampleFn(shell.mode)(r.level, r.lp, r.rng);
       shell.runCleanups();
       shell.drawProgress();
       shell.promptEl.textContent = t('round.example');
@@ -3799,7 +3846,10 @@ var LA_DATA = {
         if (mode.afterOk) mode.afterOk(task, ctx, shell.round.last, res);
       } else if (res.result === 'again') {
         mark('again'); retry();
-        coach.say(t('round.again'), { state: 'think', kind: 'again', spoken: LA.ts('round.again') });
+        // Die App kann den erkannten Fehler schon beim ersten Mal in einem kurzen Satz benennen (check.tip).
+        const tip = res.check && typeof res.check.tip === 'string' && res.check.tip ? res.check.tip : null;
+        coach.say(tip || t('round.again'), { state: 'think', kind: 'again', spoken: tip || LA.ts('round.again') });
+
       } else if (res.result === 'hint1') {
         if (res.check) { mark('again'); retry(); }
         const hi = hint(1);
@@ -3943,6 +3993,8 @@ var LA_DATA = {
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
   const fmt = n => LA.fmt(n);
+  /** Fehlschlag mit kurzer, konkreter Rückmeldung schon beim ersten Mal (check.tip) */
+  const fail = (code, key, v, extra) => res(false, code || undefined, Object.assign({ tip: T(key, v) }, extra));
   const MINUS = '−';
 
   let cur = null;
@@ -3984,14 +4036,15 @@ var LA_DATA = {
       const streifen = T('na.h1.' + (d.reihe ? 'reihe' : 'spalte') + (d.k > 1 ? 'n' : '')), v = Object.assign({ was: T(d.delta > 0 ? 'na.h1.add' : 'na.h1.sub'), streifen, p: fmt(d.p), q: fmt(d.q) }, d);
       v.p = fmt(d.p);
       return { key: 'na' + d.a + 'x' + d.b + (d.reihe ? 'r' : 's') + d.delta, prompt: T('na.p', v), data: d, answerType: 'number', solution: d.q, maxLen: 4,
-        hints: [hint(1, 'na.h1', v), hint(2, 'na.h2', v)], meta: { ab: 'I', competence: 'nachbar' } };
+        hints: [hint(1, 'na.h1', v), hint(2, d.delta > 0 ? 'na.h2.add' : 'na.h2.sub', v)], meta: { ab: 'I', competence: 'nachbar' } };
     },
     check(task, ans) {
       const d = task.data, x = Number(ans);
       if (x === d.q) return res(true);
-      if (x === d.p + d.delta) return res(false, 'NUR_EINS');
-      if (x === d.p + d.delta * d.other) return res(false, 'FALSCHER_STREIFEN');
-      return res(false);
+      const streifen = T('na.h1.' + (d.reihe ? 'reihe' : 'spalte') + (d.k > 1 ? 'n' : '')), v = { k: d.k, len: d.len, streifen, verb: T('c10.verb.' + (d.delta > 0 ? 'dazu' : 'weg') + (d.k > 1 ? '.n' : '')) };
+      if (x === d.p + d.delta) return fail('NUR_EINS', 'c10.tip.NUR_EINS', v);
+      if (x === d.p + d.delta * d.other) return fail('FALSCHER_STREIFEN', 'c10.tip.FALSCHER_STREIFEN', v);
+      return fail(null, 'c10.tip.NACHBAR', v);
     },
     label: task => { const d = task.data; return d.a + ' · ' + d.b + ' → ' + d.a2 + ' · ' + d.b2; },
     praise: task => T('na.ok', Object.assign({}, task.data, { p: fmt(task.data.p), q: fmt(task.data.q) })),
@@ -4020,7 +4073,11 @@ var LA_DATA = {
       return { key: 'pa' + a + ':' + z, prompt: T('pa.p', v), data: { a, b, z }, answerType: 'number', solution: b, maxLen: 4,
         hints: [hint(1, 'pa.h1', v), hint(2, 'pa.h2', v)], meta: { ab: 'I', competence: 'partner' } };
     },
-    check(task, ans) { const d = task.data, x = Number(ans); return x === d.b ? res(true) : res(false, x === d.z - d.a ? 'PLUS_STATT_MAL' : undefined); },
+    check(task, ans) {
+      const d = task.data, x = Number(ans);
+      if (x === d.b) return res(true);
+      return x === d.z - d.a ? fail('PLUS_STATT_MAL', 'c10.tip.PLUS_STATT_MAL', { a: d.a }) : fail(null, 'c10.tip.PARTNER', { a: d.a, z: fmt(d.z) });
+    },
     label: task => task.data.a + ' · ? = ' + task.data.z,
     praise: task => T('pa.ok', Object.assign({}, task.data, { z: fmt(task.data.z) })),
     render(stage, task) { mount(stage); cur.wrap.append(big(task.data.a + ' · ? = ' + fmt(task.data.z))); },
@@ -4048,8 +4105,8 @@ var LA_DATA = {
     check(task, ans) {
       const d = task.data, a = typeof ans === 'object' ? ans : { n: Number(ans), found: false }, obs = a.found ? ['PAAR_GEFUNDEN'] : [];
       if (a.n === d.p) return { ok: true, obs, praise: T('ge.ok', { x: d.x, y: d.y, z: fmt(d.z), r: d.r, p: fmt(d.p) }) };
-      if ([d.z, d.x * d.r, d.y * d.r].includes(a.n)) return res(false, 'FAKTOR_VERGESSEN', { obs });
-      return res(false, undefined, { obs });
+      if ([d.z, d.x * d.r, d.y * d.r].includes(a.n)) return fail('FAKTOR_VERGESSEN', 'c10.tip.FAKTOR_VERGESSEN', { r: d.r, z: fmt(d.z) }, { obs });
+      return fail(null, 'c10.tip.GESCHICKT', { z: fmt(d.z), r: d.r }, { obs });
     },
     brief: ans => (ans && typeof ans === 'object' ? ans.n + (ans.found ? ' (Paar gefunden)' : '') : String(ans)),
     solve: task => ({ n: task.solution, found: true }),
@@ -4125,8 +4182,8 @@ var LA_DATA = {
     check(task, ans) {
       const d = task.data, x = Number(LA.unfmt(ans));
       if (x === d.p) return res(true);
-      if (x === d.s || x === d.a + d.s) return res(false, 'SUMME_GENOMMEN');
-      return res(false);
+      if (x === d.s || x === d.a + d.s) return fail('SUMME_GENOMMEN', 'c10.tip.SUMME_GENOMMEN', { a: d.a, s: d.s });
+      return fail(null, 'c10.tip.ZUSAMMEN', { a: d.a, s: d.s });
     },
     label: task => task.data.term,
     praise: task => T('zu.ok', Object.assign({}, task.data, { p: fmt(task.data.p) })),

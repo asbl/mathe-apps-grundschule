@@ -379,6 +379,21 @@ body.embed .top-title{ font-size:1rem; }
   .round[data-side="right"] .numpad{ margin-left:auto; }
   .tool-box{ flex-direction:column; }
 }
+/* Handy hochkant: nur das Nötigste – Aufgabe, Material, Eingabe. Das Maskottchen weicht dem Material (die
+   Sprechblase mit Hilfe und Rückmeldung bleibt), der Ziffernblock wird flacher, zu hohes Material scrollt im
+   Arbeitsbereich statt unten abgeschnitten zu werden. */
+@media (max-width: 600px) and (max-aspect-ratio: 1/1){
+  .round,.round[data-side="left"]{ gap:.35rem; }
+  .round .work{ padding:.5rem .65rem .4rem; gap:.35rem; overflow-y:auto; }
+  .round .prompt{ font-size:1.05rem; line-height:1.3; }
+  .round .coach{ min-height:0; }
+  .round .coach .mascot{ display:none; }
+  .round .coach .bubble{ margin:0; border-radius:.8rem; }
+  .round .stage{ flex:0 0 auto; min-height:9rem; overflow:visible; }
+  .round .np-key{ height:2.9rem; }
+  .round .np-display{ height:2.6rem; font-size:1.7rem; }
+  .round .progress{ min-height:.9rem; }
+}
 @media (max-height: 560px){
   .np-key{ height:2.6rem; min-height:48px; }
   .np-display{ height:2.8rem; font-size:1.9rem; }
@@ -452,6 +467,22 @@ body.embed .top-title{ font-size:1rem; }
 .pf-slot .slot{ min-width:4.6rem; height:3rem; font-size:1.5rem; }
 .pf-note{ min-height:1.2em; margin:0; font-weight:700; color:var(--hint, #b35c00); text-align:center; }
 .pf-note:empty{ display:none; }
+
+/* Handy hochkant: Feld über die ganze Breite, darunter Knöpfe und Rechnung */
+@media (max-width: 600px){
+  .pf-mat{ flex-wrap:wrap; gap:.6rem; }
+  .pf-left{ flex:1 1 100%; }
+  .pf-field{ width:100%; max-height:24vh; }
+  .pf-group{ flex-wrap:nowrap; gap:.3rem; }
+  .pf-glabel{ display:none; }
+  .pf-btn{ min-width:3.3rem; padding:0 .3rem; }
+  .pf-calc{ flex:1 1 100%; justify-items:end; font-size:1.2rem; gap:.25rem; }
+  .pf-row{ justify-content:center; }
+  .pf-slot .slot{ height:2.4rem; min-width:4rem; }
+  .pf-total{ padding-top:.25rem; }
+}
+
+.pf-filled{ display:grid; place-items:center; min-width:4rem; height:2.6rem; padding:0 .5rem; border:.16rem solid var(--ok); border-radius:.4rem; background:var(--okbg); font-size:1.5rem; font-weight:700; }
 </style>
 </head>
 <body data-lp="S">
@@ -888,17 +919,17 @@ var LA_DATA = {
   "c8.aria.ext": ", ergänzt um {k} Spalten auf {m}",
   "pf.note.cut": "Zerlege zuerst das Feld: Ziehe die Linie zwischen die Spalten.",
   "pf.note.ext": "Ergänze zuerst das Feld: Ziehe den Rand nach rechts.",
-  "ze.p": "Zerlege das Punktefeld {a} · {n} mit der Linie. Rechne beide Teile und zähle zusammen.",
+  "ze.p": "Teile das Feld mit der Linie. Rechne beide Teile.",
   "ze.h1": "Ziehe die Linie nach {t} Spalten. Dann rechnest du {a} · {t} und {a} · {e}.",
   "ze.h2": "{a} · {t} = {pt} und {a} · {e} = {pe}. Zusammen {p}.",
   "ze.ok": "Richtig. {a} · {n} = {a} · {x} + {a} · {y} = {px} + {py} = {p}.",
   "ze.ok.zehn": "Richtig und geschickt zerlegt: {a} · {n} = {a} · {x} + {a} · {y} = {p}.",
-  "er.p": "Ergänze {a} · {n} zur Nachbaraufgabe. Rechne und ziehe ab, was zu viel ist.",
+  "er.p": "Ergänze {a} · {n} bis {m}: Ziehe den Rand nach rechts.",
   "er.h1": "Ergänze das Feld auf {m} Spalten. Zu viel sind {k} Spalten mit je {a} Punkten.",
   "er.h2": "{a} · {m} = {pm}. Zu viel: {a} · {k} = {pk}. {pm} − {pk} = {p}.",
   "er.ok": "Richtig. {a} · {n} = {a} · {m} − {a} · {k} = {pm} − {pk} = {p}.",
   "er.nur": "Du ziehst nur {k} ab. Zu viel sind aber {k} Spalten mit je {a} Punkten.",
-  "wa.p": "Rechne {a} · {n}. Zerlege oder ergänze am Feld, wie es für dich geschickt ist.",
+  "wa.p": "Rechne {a} · {n}. Teile oder ergänze das Feld – wie du magst.",
   "wa.h1": "{tip}",
   "wa.tip.zerlegen": "Zerlegen ist hier geschickt: {a} · {t} und {a} · {e}.",
   "wa.tip.ergaenzen": "Ergänzen ist hier geschickt: {a} · {m} und dann {a} · {k} abziehen.",
@@ -909,7 +940,14 @@ var LA_DATA = {
   "wa.ok.kopf": "Richtig. {a} · {n} = {p}.",
   "res.zerlegen.3": "Stark! Du zerlegst Punktefelder geschickt.",
   "res.ergaenzen.3": "Stark! Du rechnest sicher mit der Nachbaraufgabe.",
-  "res.waehlen.3": "Stark! Du wählst geschickte Rechenwege."
+  "res.waehlen.3": "Stark! Du wählst geschickte Rechenwege.",
+  "c8.tip.TEILPRODUKT_FEHLT": "Rechne beide Teile mal {a} – auch den zweiten Teil.",
+  "c8.tip.TEILPRODUKT_FALSCH": "Rechne jeden Teil einzeln: {a} · {x} und {a} · {y}.",
+  "c8.tip.SUMME": "Zähle zusammen: {p1} + {p2}.",
+  "c8.tip.NUR_SPALTEN_ABGEZOGEN": "Zu viel sind {k} Spalten mit je {a} Punkten – nicht nur {k} Punkte.",
+  "c8.tip.PLUS_STATT_MINUS": "Was zu viel ist, nimmst du weg: minus, nicht plus.",
+  "c8.tip.SUMME_E": "Rechne {pm} − {pk}.",
+  "c8.tip.TEILE_E": "Rechne zuerst {a} · {m}, dann die zu viele Spalten: {a} · {k}."
  },
  "assets": {
   "mascots": {
@@ -2034,6 +2072,7 @@ var LA_DATA = {
       active = s;
       for (const x of slots) x.classList.toggle('is-active', x === s);
       np.text = s.textContent; np.stale = !!s.textContent; np.render();
+      try { s.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ältere Browser */ }      // Handy: die aktive Lücke bleibt im Bild
     };
     for (let r = 0; r < rowsN; r++) {
       const row = h('div', { class: 'slot-row' }), tpl = (templates && templates[r]) || ['_', '+', '_', '=', '_'];
@@ -2117,6 +2156,8 @@ var LA_DATA = {
       lock: flag('lock'),
       seed: q.get('seed') || null,
       werkzeug: flag('werkzeug'),
+      leise: flag('leise'),                                           // keine automatische Sprachausgabe (Klassenzimmer, Handys); der Lautsprecherknopf bleibt
+      beispiel: flag('beispiel'),                                     // vor der ersten Aufgabe einer Übungsform ein vorgerechnetes Beispiel zeigen (auch bei Apps ohne eigenes)
       nichtleser: flag('nichtleser'),                                 // Q2: Nichtleser-Modus für diese Sitzung (z. B. Einbettung in Heften der Klasse 1)
       klasse: int('klasse', 1, 4)
     };
@@ -3323,7 +3364,7 @@ var LA_DATA = {
     get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
     get klasse() { return shell.session ? shell.session.klasse : shell.params.klasse; },
     /** Aufgaben und Hilfen automatisch vorlesen: Nichtleser immer, F-Profil nach Einstellung. */
-    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
+    autoSpeak() { if (shell.params.leise && !shell.noread) return false; return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
     /** Stufe mit „vorlesen: true“ im Manifest (Stufen für Nichtleser, z. B. W-A4): Aufträge und Hilfen immer vorlesen */
     levelSpeaks() { const r = shell.round, l = r && (LA.data.manifest.levels || []).find(x => x.id === r.level); return !!(l && l.vorlesen); },
     makeSession(p) {
@@ -3645,7 +3686,7 @@ var LA_DATA = {
       shell.currentText = () => shell.promptEl.textContent;
 
       const key = modeId + ':' + level;
-      if (shell.lp === 'F' && mode.example && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
+      if ((shell.lp === 'F' || shell.params.beispiel) && shell.exampleFn(mode) && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
       else shell.nextTask();
     },
 
@@ -3664,8 +3705,16 @@ var LA_DATA = {
     },
 
     /** F-Profil: gelöstes Beispiel vor der ersten Aufgabe (wird nicht gewertet). */
+    /** Beispielaufgabe einer Übungsform: eigene `example`-Funktion der App, sonst (nur mit beispiel=1) eine
+        feste, leichte Aufgabe aus dem Generator – ihre Hilfe 2 zeigt den Lösungsweg. */
+    exampleFn(mode) {
+      if (mode.example) return mode.example;
+      if (!shell.params.beispiel || !mode.generate || !mode.render) return null;
+      return (level, lp) => mode.generate(level, lp, LA.rng.mulberry32(20261209));
+    },
+
     showExample() {
-      const r = shell.round, task = shell.mode.example(r.level, r.lp, r.rng);
+      const r = shell.round, task = shell.exampleFn(shell.mode)(r.level, r.lp, r.rng);
       shell.runCleanups();
       shell.drawProgress();
       shell.promptEl.textContent = t('round.example');
@@ -3779,7 +3828,10 @@ var LA_DATA = {
         if (mode.afterOk) mode.afterOk(task, ctx, shell.round.last, res);
       } else if (res.result === 'again') {
         mark('again'); retry();
-        coach.say(t('round.again'), { state: 'think', kind: 'again', spoken: LA.ts('round.again') });
+        // Die App kann den erkannten Fehler schon beim ersten Mal in einem kurzen Satz benennen (check.tip).
+        const tip = res.check && typeof res.check.tip === 'string' && res.check.tip ? res.check.tip : null;
+        coach.say(tip || t('round.again'), { state: 'think', kind: 'again', spoken: tip || LA.ts('round.again') });
+
       } else if (res.result === 'hint1') {
         if (res.check) { mark('again'); retry(); }
         const hi = hint(1);
@@ -3922,6 +3974,8 @@ var LA_DATA = {
   const sv = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs || {}) if (attrs[k] != null) el.setAttribute(k, attrs[k]); return el; };
   const res = (ok, errorCode, extra) => Object.assign(ok ? { ok: true } : (errorCode ? { ok: false, errorCode } : { ok: false }), extra);
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
+  /** Fehlschlag mit kurzer, konkreter Rückmeldung schon beim ersten Mal (check.tip): key oder 'c8.tip.<code>' */
+  const fail = (code, v, key, extra) => res(false, code || undefined, Object.assign({ tip: T(key || 'c8.tip.' + code, v) }, extra));
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
 
   /* ---------- Aufgaben ---------- */
@@ -4065,7 +4119,14 @@ var LA_DATA = {
     return api;
   }
   const lock = () => { cur.locked = true; cur.bar.hidden = true; cur.draw(); };
-  function show(a) { if (a.cut != null) { cur.locked = false; cur.setCut(a.cut); } if (a.ext != null) { cur.locked = false; cur.setExt(a.ext); } if (a.show) lock(); }
+  function show(a, task) {
+    if (a.cut != null) { cur.locked = false; cur.setCut(a.cut); }
+    if (a.ext != null) { cur.locked = false; cur.setExt(a.ext); }
+    if (a.show) lock();
+    // Im Beispiel („So geht es“) gibt es keine Eingabe: die Lösung steht in den Feldern der Rechnung
+    const v = task && task.solution && task.solution.v;
+    if (a.show && v) cur.targets.forEach((el, i) => { if (!el.firstChild && v[i] != null) el.append(h('span', { class: 'pf-filled', text: String(v[i]) })); });
+  }
 
   /* =====================================================================================================
      1  Zerlegen (AB I): Linie ziehen, beide Teile multiplizieren, zusammenzählen
@@ -4081,8 +4142,9 @@ var LA_DATA = {
       if (!(x > 0 && x < d.n)) return res(false);
       const y = d.n - x, okP = p1 === d.a * x && p2 === d.a * y;
       if (okP && sum === d.p) return { ok: true, praise: T(x % 10 === 0 ? 'ze.ok.zehn' : 'ze.ok', { a: d.a, n: d.n, x, y, px: p1, py: p2, p: d.p }) };
-      if (sum === d.a * x + y || sum === x + d.a * y || p1 === x || p2 === y) return res(false, 'TEILPRODUKT_FEHLT');
-      return res(false, okP ? undefined : 'TEILPRODUKT_FALSCH');
+      const v = { a: d.a, x, y, p1, p2 };
+      if (sum === d.a * x + y || sum === x + d.a * y || p1 === x || p2 === y) return fail('TEILPRODUKT_FEHLT', v);
+      return okP ? fail(null, v, 'c8.tip.SUMME') : fail('TEILPRODUKT_FALSCH', v);
     },
     brief: ans => (ans && ans.v ? 'Linie ' + ans.x + ': ' + ans.v[0] + ' + ' + ans.v[1] + ' = ' + ans.v[2] : String(ans)),
     solve: task => task.solution,
@@ -4095,7 +4157,7 @@ var LA_DATA = {
         submit({ v: vals, x: cur.st.cut });
       });
     },
-    applyHint(hi) { show(hi.action || {}); },
+    applyHint(hi, task) { show(hi.action || {}, task); },
     afterOk: lock,
     resultText: resultText('zerlegen')
   };
@@ -4114,9 +4176,10 @@ var LA_DATA = {
       if (!(e > 0)) return res(false);
       const m = d.n + e, okP = pm === d.a * m && pk === d.a * e;
       if (okP && r === d.p) return { ok: true, praise: T('er.ok', { a: d.a, n: d.n, m, k: e, pm, pk, p: d.p }) };
-      if (r === d.a * m - e || pk === e) return res(false, 'NUR_SPALTEN_ABGEZOGEN');
-      if (r === d.a * m + d.a * e) return res(false, 'PLUS_STATT_MINUS');
-      return res(false, okP ? undefined : 'TEILPRODUKT_FALSCH');
+      const v = { a: d.a, m, k: e, pm, pk };
+      if (r === d.a * m - e || pk === e) return fail('NUR_SPALTEN_ABGEZOGEN', v);
+      if (r === d.a * m + d.a * e) return fail('PLUS_STATT_MINUS', v);
+      return okP ? fail(null, v, 'c8.tip.SUMME_E') : fail('TEILPRODUKT_FALSCH', v, 'c8.tip.TEILE_E');
     },
     brief: ans => (ans && ans.v ? '+' + ans.e + ' Spalten: ' + ans.v[0] + ' − ' + ans.v[1] + ' = ' + ans.v[2] : String(ans)),
     solve: task => task.solution,
@@ -4129,7 +4192,7 @@ var LA_DATA = {
         submit({ v: vals, e: cur.st.ext });
       });
     },
-    applyHint(hi) { show(hi.action || {}); },
+    applyHint(hi, task) { show(hi.action || {}, task); },
     afterOk: lock,
     resultText: resultText('ergaenzen')
   };
@@ -4151,9 +4214,9 @@ var LA_DATA = {
       const d = task.data, a = typeof ans === 'object' ? ans : { n: Number(ans), cut: 0, ext: 0 }, way = WAY(a);
       const obs = [{ zerlegen: 'WEG_ZERLEGT', ergaenzen: 'WEG_ERGAENZT', kopf: 'WEG_OHNE_FELD' }[way]];
       if (a.n === d.p) return { ok: true, obs, praise: T('wa.ok.' + way, d) };
-      if (a.n === d.pm - d.k) return res(false, 'NUR_SPALTEN_ABGEZOGEN', { obs });
-      if (a.n === d.pm + d.pk) return res(false, 'PLUS_STATT_MINUS', { obs });
-      if (a.n === d.pt + d.e) return res(false, 'TEILPRODUKT_FEHLT', { obs });
+      if (a.n === d.pm - d.k) return fail('NUR_SPALTEN_ABGEZOGEN', d, null, { obs });
+      if (a.n === d.pm + d.pk) return fail('PLUS_STATT_MINUS', d, null, { obs });
+      if (a.n === d.pt + d.e) return fail('TEILPRODUKT_FEHLT', d, null, { obs });
       return res(false, undefined, { obs });
     },
     brief: ans => (ans && typeof ans === 'object' ? ans.n + ' (' + (ans.cut ? 'zerlegt bei ' + ans.cut : ans.ext ? 'ergänzt um ' + ans.ext : 'ohne Feld') + ')' : String(ans)),
@@ -4161,7 +4224,7 @@ var LA_DATA = {
     label: task => task.data.a + ' · ' + task.data.n + ' frei',
     praise: task => T('wa.ok.' + task.data.best, task.data),
     render(stage, task) { mount(stage, task, { cut: true, ext: true, calc: false }); },
-    applyHint(hi) { show(hi.action || {}); },
+    applyHint(hi, task) { show(hi.action || {}, task); },
     afterOk: lock,
     resultText: resultText('waehlen')
   };
